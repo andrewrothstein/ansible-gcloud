@@ -1,1 +1,4 @@
 export PATH=$PATH:{{ gcloud_link_bin_dir }}
+{% if gcloud_python | default("") | length > 0 %}
+export CLOUDSDK_PYTHON={{ gcloud_python }}
+{% endif %}
