@@ -1,0 +1,3 @@
+---
+# EL 9's default Python 3.9 is too old for current gcloud releases
+gcloud_python: '{{ "python3.12" if ansible_facts["distribution_major_version"] == "9" else "" }}'

@@ -12,6 +12,13 @@
       skip: true
       paths:
         - '{{ role_path }}/vars'
+- name: Installing a newer python for gcloud
+  when: gcloud_python | default("") | length > 0
+  become: true
+  become_user: root
+  ansible.builtin.package:
+    name: '{{ gcloud_python }}'
+    state: present
 - name: Check for installation in {{ gcloud_install_dir }}
   become: '{{ gcloud_escalate }}'
   become_user: root
